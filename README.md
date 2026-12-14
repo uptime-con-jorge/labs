@@ -9,4 +9,4 @@ Cada lab trae un script que monta el fallo, otro que comprueba si lo resolviste 
 
 **Úsalos solo en una máquina virtual de laboratorio**, nunca en un servidor de verdad. Y antes de ejecutar algo con `sudo`, léelo.
 
-Un lab nuevo cada semana. Sígueme en Instagram, TikTok y YouTube: **@uptimeconjorge**
+Un lab nuevo cada semana. Sígueme en Instagram y TikTok: **@uptimeconjorge**
