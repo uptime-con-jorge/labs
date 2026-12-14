@@ -21,7 +21,19 @@ COMMAND   PID USER   FD   TYPE DEVICE  SIZE/OFF NLINK  NODE NAME
 lab01-app 1234 root   3w   REG   7,0  209715200     0    12 /mnt/lab01/app.log (deleted)
 ```
 
-La columna **FD** dice `3w`: es el descriptor 3 del proceso 1234, abierto para escribir.
+Cómo se lee (tu PID será otro número):
+- **COMMAND `lab01-app`**: el programa que lo tiene abierto.
+- **PID `1234`**: el número del proceso. Lo vas a necesitar en el paso 2.
+- **FD `3w`**: lo tiene abierto como descriptor **3**, para escribir (**w**).
+- **SIZE/OFF `209715200`**: 200 MB, en bytes.
+- **NLINK `0`**: no le queda ningún nombre.
+- **NAME `(deleted)`**: borrado, pero todavía vivo.
+
+Compruébalo mirando dentro del proceso:
+```bash
+sudo ls -l /proc/1234/fd/
+```
+Verás una línea `3 -> /mnt/lab01/app.log (deleted)`: ese `3` es el acceso directo al archivo fantasma.
 
 **Sin `lsof`** (en servidores mínimos a veces no está):
 ```bash
@@ -36,7 +48,9 @@ sudo truncate -s 0 /proc/1234/fd/3
 # o bien
 sudo sh -c ': > /proc/1234/fd/3'
 ```
-Escribir en `/proc/PID/fd/N` llega al archivo real aunque ya no tenga nombre. Lo dejas en 0 bytes y la aplicación sigue escribiendo como si nada.
+Escribir en `/proc/PID/fd/N` llega al archivo real aunque ya no tenga nombre. `truncate -s 0` lo deja en 0 bytes: los 200 MB se liberan al momento, y la aplicación sigue escribiendo en el mismo descriptor sin enterarse.
+
+El archivo sigue sin nombre y la aplicación sigue escribiendo en él, así que volverá a crecer. Es un parche para salir de la alerta de las 3 de la mañana: el arreglo definitivo es reiniciar el servicio en una ventana de mantenimiento, para que abra un log nuevo con nombre.
 
 ### ⚠️ Opción que funciona, pero corta el servicio
 ```bash
