@@ -6,6 +6,7 @@ Cada lab trae un script que monta el fallo, otro que comprueba si lo resolviste 
 | # | Lab | Nivel |
 |---|---|---|
 | 01 | [Borré un log y el disco sigue lleno](01-log-borrado/) | Principiante |
+| 02 | [Hay espacio, pero no puedo crear un archivo](02-inodos-agotados/) | Principiante |
 
 **Úsalos solo en una máquina virtual de laboratorio**, nunca en un servidor de verdad. Y antes de ejecutar algo con `sudo`, léelo.
 
