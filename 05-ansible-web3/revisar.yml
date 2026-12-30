@@ -1,0 +1,12 @@
+# Receta del Lab 05. Solo pregunta: no cambia nada en los servidores.
+- name: Revisar los servidores
+  hosts: servidores
+  tasks:
+    - name: Preguntar cuánto llevan encendidos
+      ansible.builtin.command: uptime -p
+      register: encendido
+      changed_when: false
+
+    - name: Reporte
+      ansible.builtin.debug:
+        msg: "{{ ansible_facts['hostname'] }} | kernel {{ ansible_facts['kernel'] }} | {{ encendido.stdout }}"
